@@ -1,0 +1,637 @@
+.showcaseSection {
+  background: transparent;
+  position: relative;
+}
+
+.sectionHeader {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 4rem;
+}
+
+.sectionHeader h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  color: var(--foreground);
+}
+
+.sectionHeader p {
+  color: var(--muted-text);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* Dashboard Mockup Frame */
+.dashboardFrame {
+  display: flex;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  height: 680px;
+  transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+@media (max-width: 1024px) {
+  .dashboardFrame {
+    height: auto;
+  }
+}
+
+/* Sidebar Styling */
+.sidebar {
+  width: 70px;
+  background: var(--background);
+  border-right: 1px solid var(--card-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem 0;
+  justify-content: space-between;
+  flex-shrink: 0;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    display: none; /* Hide sidebar on mobile view to stay clean */
+  }
+}
+
+.sidebarLogo {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebarNav {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sidebarLink {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sidebarLink:hover {
+  background: var(--btn-secondary-bg);
+  color: var(--foreground);
+}
+
+.sidebarLinkActive {
+  background: var(--brick-light);
+  color: var(--brick-primary);
+  border: 1px solid rgba(136, 69, 19, 0.2);
+}
+
+/* Workspace Panels */
+.mainWorkspace {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  background: rgba(136, 69, 19, 0.005);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  .mainWorkspace {
+    padding: 1.25rem;
+  }
+}
+
+.workspaceHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.workspaceTitle h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--foreground);
+}
+
+.tagline {
+  font-size: 0.775rem;
+  font-weight: 600;
+  color: var(--muted-text);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.userProfile {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.notificationBell {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  background: var(--btn-secondary-bg);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.bellDot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  background: var(--brick-primary);
+  border-radius: 50%;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--brick-gradient);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Marketplace Property Cards Grid */
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  flex: 1;
+}
+
+@media (max-width: 1200px) {
+  .cardsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .cardsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.propertyCard {
+  background: var(--background);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.propertyCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
+  border-color: rgba(136, 69, 19, 0.12);
+}
+
+.cardGlowOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(136, 69, 19, 0.06) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 1;
+}
+
+.categoryTag {
+  font-size: 0.625rem;
+  font-weight: 800;
+  color: var(--brick-primary);
+  background: var(--brick-light);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+}
+
+.propertyName {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-top: 0.5rem;
+  color: var(--foreground);
+}
+
+.menuBtn {
+  background: transparent;
+  border: none;
+  color: var(--muted-text);
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
+.cardMiddle {
+  margin: 1.25rem 0;
+  z-index: 1;
+}
+
+.chartWrapper {
+  width: 100%;
+  height: 60px;
+  margin-bottom: 1.25rem;
+}
+
+.sparkline {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.gridStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1rem;
+}
+
+.statBox {
+  display: flex;
+  flex-direction: column;
+}
+
+.statLabel {
+  font-size: 0.65rem;
+  color: var(--muted-text);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.statVal {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.statGreen {
+  color: var(--accent-green);
+}
+
+.cardBottom {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  z-index: 1;
+  border-top: 1px solid var(--card-border);
+  padding-top: 1.25rem;
+}
+
+.raisedInfo {
+  flex: 1;
+}
+
+.raisedTrack {
+  width: 100%;
+  height: 4px;
+  background: var(--btn-secondary-bg);
+  border-radius: 100px;
+  overflow: hidden;
+  margin-bottom: 0.35rem;
+}
+
+.raisedFill {
+  height: 100%;
+  background: var(--brick-gradient);
+  border-radius: 100px;
+}
+
+.raisedText {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--muted-text);
+}
+
+/* Buy Button exact styling matching screenshot theme rules */
+.buyBtn {
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.5rem 1.25rem;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.05em;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.buyBtn:hover {
+  transform: scale(1.05);
+}
+
+/* Purchase Drawer Modal overlays */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modalContent {
+  width: 100%;
+  max-width: 550px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 24px 24px 0 0;
+  box-shadow: var(--card-shadow);
+  padding: 2.5rem;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@media (min-width: 768px) {
+  .modalOverlay {
+    align-items: center;
+  }
+  .modalContent {
+    border-radius: 20px;
+    margin: 1.5rem;
+  }
+}
+
+.closeBtn {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: var(--btn-secondary-bg);
+  border: none;
+  color: var(--foreground);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.modalHeader {
+  margin-bottom: 2rem;
+}
+
+.modalSub {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--brick-primary);
+  text-transform: uppercase;
+}
+
+.modalHeader h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--foreground);
+  margin: 0.25rem 0 0.5rem;
+}
+
+.locationDetail {
+  display: flex;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--muted-text);
+}
+
+.modalBody {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.metricRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  background: var(--btn-secondary-bg);
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+}
+
+.metricItem span {
+  font-size: 0.65rem;
+  color: var(--muted-text);
+  text-transform: uppercase;
+}
+
+.metricItem h4 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--foreground);
+}
+
+.textGreen {
+  color: var(--accent-green) !important;
+}
+
+.checkoutBox {
+  background: var(--background);
+  border: 1px solid var(--card-border);
+  padding: 1.5rem;
+  border-radius: 16px;
+}
+
+.qtyLabel {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--muted-text);
+}
+
+.qtySelector {
+  display: flex;
+  align-items: center;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  overflow: hidden;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.qtyBtn {
+  width: 50px;
+  height: 44px;
+  background: transparent;
+  border: none;
+  color: var(--foreground);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.qtyBtn:hover {
+  background: var(--btn-secondary-bg);
+}
+
+.qtyInput {
+  flex: 1;
+  height: 44px;
+  background: transparent;
+  border: none;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--foreground);
+  outline: none;
+}
+
+.qtyInput::-webkit-inner-spin-button,
+.qtyInput::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.costCalculations {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-top: 1px dashed var(--card-border);
+  padding-top: 1.25rem;
+}
+
+.calcRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--muted-text);
+}
+
+.calcRow span:last-child {
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.complianceNotice {
+  display: flex;
+  align-items: center;
+  font-size: 0.725rem;
+  color: var(--muted-text);
+  line-height: 1.4;
+}
+
+.modalFooter {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+/* Success State Screen */
+.successScreen {
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.successIconWrapper {
+  margin-bottom: 1.5rem;
+}
+
+.successIcon {
+  color: var(--accent-green);
+  filter: drop-shadow(0 4px 12px var(--accent-green-bg));
+}
+
+.successScreen h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--foreground);
+  margin-bottom: 0.5rem;
+}
+
+.successScreen p {
+  color: var(--muted-text);
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+}
+
+.successReceipt {
+  background: var(--btn-secondary-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.receiptLine {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.receiptLine span:first-child {
+  color: var(--muted-text);
+}
+
+.receiptLine span:last-child, .receiptLine code {
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+/* Theme adaptation rules for Buy Button */
+:global(html[data-theme="dark"]) .buyBtn {
+  background: #00c853;
+  color: #000000;
+}
+
+:global(html[data-theme="light"]) .buyBtn {
+  background: #121214;
+  color: #ffffff;
+}
+
+:global(html[data-theme="dark"]) .modalContent {
+  background: #141416;
+}
+
+:global(html[data-theme="light"]) .modalContent {
+  background: #ffffff;
+}
