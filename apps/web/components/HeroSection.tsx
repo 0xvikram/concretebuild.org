@@ -55,13 +55,12 @@ export default function HeroSection() {
           </motion.p>
 
           <motion.div variants={itemVariants} className={styles.ctas}>
-            <Link href="#marketplace" className="btn btn-brick btn-lg">
-              Browse Marketplace
+            <Link href="/marketplace" className="btn btn-brick btn-lg">
+              Explore Properties
               <ArrowRight size={18} />
             </Link>
-            <Link href="#how-it-works" className="btn btn-secondary btn-lg">
-              <Play size={16} fill="currentColor" style={{ marginRight: "0.25rem" }} />
-              How It Works
+            <Link href="/login" className="btn btn-secondary btn-lg">
+              List Property
             </Link>
           </motion.div>
 

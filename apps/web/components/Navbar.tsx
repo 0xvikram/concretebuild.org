@@ -4,9 +4,15 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Sun, Moon, Menu, X, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { signOut } from "next-auth/react";
+import ThemeToggle from "./ThemeToggle";
 import styles from "./Navbar.module.css";
 
-export default function Navbar() {
+interface NavbarProps {
+  session?: any;
+}
+
+export default function Navbar({ session }: NavbarProps) {
   const [theme, setTheme] = useState<"light" | "dark">("dark");
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -34,10 +40,10 @@ export default function Navbar() {
   };
 
   const navLinks = [
-    { name: "Marketplace", href: "#marketplace" },
-    { name: "How It Works", href: "#how-it-works" },
-    { name: "Token Utility", href: "#token-utility" },
-    { name: "FAQ", href: "#faq" },
+    { name: "Marketplace", href: "/marketplace" },
+    { name: "How It Works", href: "/#how-it-works" },
+    { name: "Token Utility", href: "/#token-utility" },
+    { name: "FAQ", href: "/#faq" },
   ];
 
   return (
@@ -76,29 +82,31 @@ export default function Navbar() {
         </nav>
 
         <div className={styles.actions}>
-          <button
-            onClick={toggleTheme}
-            className={styles.themeToggle}
-            aria-label="Toggle Theme"
-          >
-            <motion.div
-              initial={false}
-              animate={{ rotate: theme === "dark" ? 0 : 180 }}
-              transition={{ duration: 0.4, ease: "easeInOut" }}
-              className={styles.themeIconWrapper}
-            >
-              {theme === "dark" ? (
-                <Moon className={styles.themeIcon} size={18} />
-              ) : (
-                <Sun className={styles.themeIcon} size={18} />
-              )}
-            </motion.div>
-          </button>
+          <ThemeToggle />
 
-          <Link href="#marketplace" className="btn btn-brick btn-sm">
-            Launch App
-            <ArrowRight size={15} />
-          </Link>
+          {session ? (
+            <>
+              <Link href="/dashboard" className="btn btn-secondary btn-sm" style={{ marginRight: "0.25rem" }}>
+                Dashboard
+              </Link>
+              <button
+                onClick={() => signOut({ callbackUrl: "/" })}
+                className="btn btn-brick btn-sm"
+              >
+                Sign Out
+              </button>
+            </>
+          ) : (
+            <>
+              <Link href="/login" className={styles.navLink} style={{ marginRight: "0.75rem" }}>
+                Login
+              </Link>
+              <Link href="/signup" className="btn btn-brick btn-sm">
+                Sign Up
+                <ArrowRight size={15} />
+              </Link>
+            </>
+          )}
 
           <button
             onClick={() => setIsOpen(!isOpen)}
@@ -144,13 +152,43 @@ export default function Navbar() {
                     </>
                   )}
                 </button>
-                <Link
-                  href="#marketplace"
-                  className="btn btn-brick"
-                  onClick={() => setIsOpen(false)}
-                >
-                  Launch App
-                </Link>
+                {session ? (
+                  <>
+                    <Link
+                      href="/dashboard"
+                      className="btn btn-secondary"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      Dashboard
+                    </Link>
+                    <button
+                      onClick={() => {
+                        setIsOpen(false);
+                        signOut({ callbackUrl: "/" });
+                      }}
+                      className="btn btn-brick"
+                    >
+                      Sign Out
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <Link
+                      href="/login"
+                      className="btn btn-secondary"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      Login
+                    </Link>
+                    <Link
+                      href="/signup"
+                      className="btn btn-brick"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      Sign Up
+                    </Link>
+                  </>
+                )}
               </div>
             </div>
           </motion.div>

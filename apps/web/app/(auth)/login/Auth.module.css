@@ -1,0 +1,317 @@
+.authWrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  background: var(--background);
+  transition: background-color 0.4s ease;
+}
+
+/* Background Glowing Orbs */
+.bgGlow {
+  position: absolute;
+  top: 15%;
+  left: 20%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--brick-glow) 0%, transparent 70%);
+  filter: blur(40px);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.bgGlowSecondary {
+  position: absolute;
+  bottom: 15%;
+  right: 20%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, var(--brick-glow) 0%, transparent 70%);
+  filter: blur(45px);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Header */
+.authHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  position: relative;
+  z-index: 10;
+}
+
+.backLink {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted-text);
+  transition: color 0.2s ease;
+}
+
+.backLink:hover {
+  color: var(--foreground);
+}
+
+/* Centered Form Area */
+.authMain {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+  z-index: 10;
+}
+
+@media (max-width: 480px) {
+  .authMain {
+    padding: 1rem;
+  }
+}
+
+.authCard {
+  width: 100%;
+  max-width: 480px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  border-radius: 24px;
+  padding: 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+@media (max-width: 480px) {
+  .authCard {
+    padding: 2.25rem 1.5rem;
+    border-radius: 20px;
+  }
+}
+
+/* Logo */
+.logoWrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.logoSvg {
+  filter: drop-shadow(0 2px 8px var(--brick-glow));
+}
+
+.logoText {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.logoText span {
+  color: var(--brick-primary);
+}
+
+/* Headers */
+.authCardHeader {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.authCardHeader h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--foreground);
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+
+.authCardHeader p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted-text);
+}
+
+/* Actions - Google Button */
+.actions {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 2.5rem;
+}
+
+.input {
+  width: 100%;
+  height: 48px;
+  padding: 0 1rem;
+  margin-bottom: 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--brick-primary);
+  box-shadow: 0 0 0 3px rgba(var(--brick-primary-rgb), 0.1);
+}
+
+.input::placeholder {
+  color: var(--muted-text);
+}
+
+.primaryBtn {
+  width: 100%;
+  height: 48px;
+  border-radius: 10px;
+  border: none;
+  background: var(--brick-primary);
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.primaryBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(var(--brick-primary-rgb), 0.3);
+}
+
+.primaryBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.error {
+  color: #ef4444;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 1.5rem 0;
+  color: var(--muted-text);
+  font-size: 0.85rem;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--card-border);
+}
+
+.divider span {
+  padding: 0 1rem;
+}
+
+.googleBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  height: 48px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: var(--btn-secondary-bg);
+  color: var(--foreground);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.googleBtn:hover {
+  background: var(--foreground);
+  color: var(--background);
+  border-color: var(--foreground);
+  transform: translateY(-1px);
+}
+
+.googleIcon {
+  flex-shrink: 0;
+  transition: filter 0.2s ease;
+}
+
+.googleBtn:hover .googleIcon {
+  /* Match icon brightness when parent is inverted on hover */
+  filter: brightness(1.2);
+}
+
+/* Spinner for Loading */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Card Footer */
+.authCardFooter {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.complianceNote {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: var(--muted-text);
+  text-align: justify;
+}
+
+.complianceNote svg {
+  color: var(--brick-primary);
+  margin-top: 2px;
+}
+
+.toggleAuth {
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--muted-text);
+  border-top: 1px solid var(--card-border);
+  padding-top: 1.25rem;
+}
+
+.toggleAuth a {
+  color: var(--brick-primary);
+  font-weight: 600;
+}
+
+.toggleAuth a:hover {
+  text-decoration: underline;
+}

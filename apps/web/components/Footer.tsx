@@ -51,17 +51,17 @@ export default function Footer() {
 
           <div className={styles.linksCol}>
             <h4>Marketplace</h4>
-            <Link href="#marketplace">Brooklyn Residential</Link>
-            <Link href="#marketplace">Austin Commercial</Link>
-            <Link href="#marketplace">Chicago Commercial</Link>
-            <Link href="#marketplace">Miami Hospitality</Link>
+            <Link href="/marketplace">Brooklyn Residential</Link>
+            <Link href="/marketplace">Austin Commercial</Link>
+            <Link href="/marketplace">Chicago Commercial</Link>
+            <Link href="/marketplace">Miami Hospitality</Link>
           </div>
 
           <div className={styles.linksCol}>
             <h4>Resources</h4>
-            <Link href="#how-it-works">How It Works</Link>
-            <Link href="#token-utility">Token Utility</Link>
-            <Link href="#faq">FAQ Helpdesk</Link>
+            <Link href="/#how-it-works">How It Works</Link>
+            <Link href="/#token-utility">Token Utility</Link>
+            <Link href="/#faq">FAQ Helpdesk</Link>
             <Link href="#">System Status</Link>
           </div>
 
