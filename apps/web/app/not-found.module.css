@@ -1,0 +1,129 @@
+.notFoundPage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--background);
+  color: var(--foreground);
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+  text-align: center;
+}
+
+.bgGrid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  mask-image: radial-gradient(circle 400px at center, #000 60%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle 400px at center, #000 60%, transparent 100%);
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.radialGlow {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, var(--brick-glow) 0%, transparent 70%);
+  z-index: 1;
+  filter: blur(50px);
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.card404 {
+  z-index: 5;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 3.5rem 2.5rem;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.visualWrapper {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoGlow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--brick-glow) 0%, transparent 70%);
+  opacity: 0.7;
+}
+
+.visualSvg {
+  width: 90px;
+  height: 90px;
+  color: var(--brick-primary);
+  filter: drop-shadow(0 0 10px var(--brick-glow));
+}
+
+.code404 {
+  font-size: 5rem;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  background: var(--brick-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+  margin-bottom: -0.5rem;
+}
+
+.title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+
+.description {
+  font-size: 0.95rem;
+  color: var(--muted-text);
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+}
+
+.btnGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+@media (min-width: 480px) {
+  .btnGroup {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+.btnFull {
+  width: 100%;
+}
+
+@media (min-width: 480px) {
+  .btnFull {
+    width: auto;
+    min-width: 160px;
+  }
+}

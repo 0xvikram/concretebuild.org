@@ -1,0 +1,400 @@
+.adminPage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Admin Login Screen */
+.loginContainer {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8rem 1rem 4rem; /* Push down to clear fixed header */
+  background: radial-gradient(circle at 50% 50%, var(--brick-glow) 0%, transparent 80%);
+}
+
+.loginCard {
+  width: 100%;
+  max-width: 440px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 2.5rem;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.loginHeader {
+  text-align: center;
+}
+
+.logoWrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  color: var(--brick-primary);
+}
+
+.loginHeader h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.loginHeader p {
+  color: var(--muted-text);
+  font-size: 0.9rem;
+}
+
+/* Dashboard Layout */
+.dashboardLayout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: calc(100vh - 5rem); /* height minus header */
+  padding-top: 5rem; /* Push down to clear fixed header */
+}
+
+@media (min-width: 1024px) {
+  .dashboardLayout {
+    grid-template-columns: 240px 1fr;
+  }
+}
+
+/* Sidebar Styling */
+.sidebar {
+  background: var(--card-bg);
+  border-right: 1px solid var(--card-border);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1rem;
+}
+
+.sidebarNav {
+  display: flex;
+  flex-direction: row;
+  gap: 0.35rem;
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+}
+
+@media (min-width: 1024px) {
+  .sidebarNav {
+    flex-direction: column;
+    overflow-x: visible;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+}
+
+.sidebarLink {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted-text);
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.sidebarLink:hover {
+  background: var(--btn-secondary-bg);
+  color: var(--foreground);
+}
+
+.sidebarLinkActive {
+  background: var(--brick-light);
+  color: var(--brick-primary);
+}
+
+.sidebarFooter {
+  margin-top: auto;
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .sidebarFooter {
+    display: block;
+    border-top: 1px solid var(--card-border);
+    padding-top: 1rem;
+  }
+}
+
+/* Content Area */
+.contentArea {
+  padding: 2rem;
+  overflow-y: auto;
+  background: var(--background);
+}
+
+@media (min-width: 768px) {
+  .contentArea {
+    padding: 3rem;
+  }
+}
+
+.panelHeader {
+  margin-bottom: 2.5rem;
+}
+
+.panelHeader h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.panelHeader p {
+  color: var(--muted-text);
+  font-size: 0.95rem;
+  margin-top: 0.15rem;
+}
+
+/* Dev Blockchain Console */
+.devGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 1200px) {
+  .devGrid {
+    grid-template-columns: 1.6fr 1fr;
+  }
+}
+
+.devControlsCard {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 1.75rem;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.devTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.networkBadge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(67, 137, 235, 0.1);
+  color: #4389eb;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid rgba(67, 137, 235, 0.2);
+}
+
+.terminalWrapper {
+  background: #060607;
+  border: 1px solid #141416;
+  border-radius: 8px;
+  font-family: var(--font-geist-mono), monospace;
+  overflow: hidden;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.terminalHeader {
+  background: #0c0c0e;
+  padding: 0.6rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #141416;
+}
+
+.terminalTitle {
+  font-size: 0.75rem;
+  color: #8e8e93;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.statusLed {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4caf50;
+  box-shadow: 0 0 8px #4caf50;
+}
+
+.statusLedIdle {
+  background: #e65100;
+  box-shadow: 0 0 8px #e65100;
+}
+
+.statusLedBusy {
+  background: #2196f3;
+  box-shadow: 0 0 8px #2196f3;
+  animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.4;
+  }
+}
+
+.terminalBody {
+  height: 240px;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.logLine {
+  color: #00c853; /* Matrix Green */
+}
+
+.logLineInfo {
+  color: #9e9e9e;
+}
+
+.logLineWarning {
+  color: #ffb300;
+}
+
+.logLineError {
+  color: #ff5252;
+}
+
+.logLineAccent {
+  color: #29b6f6;
+}
+
+.actionPanel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .actionPanel {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.consoleBtn {
+  font-size: 0.85rem;
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--card-border);
+  background: var(--btn-secondary-bg);
+  color: var(--foreground);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.consoleBtn:hover:not(:disabled) {
+  border-color: var(--brick-primary);
+  background: var(--brick-light);
+  color: var(--brick-primary);
+}
+
+.consoleBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.contractInfoCard {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.contractStatsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.contractStatRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--card-border);
+  padding-bottom: 0.5rem;
+}
+
+.contractStatRow:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.contractStatLabel {
+  color: var(--muted-text);
+}
+
+.contractStatVal {
+  font-family: var(--font-geist-mono), monospace;
+  font-weight: 600;
+  color: var(--foreground);
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Manage Managers approvals table styling */
+.actionBtn {
+  font-size: 0.75rem;
+  padding: 0.35rem 0.75rem;
+  font-weight: 700;
+  border-radius: 4px;
+  cursor: pointer;
+  border: none;
+}
+
+.btnApprove {
+  background: var(--accent-green-bg);
+  color: var(--accent-green);
+  transition: all 0.2s ease;
+}
+
+.btnApprove:hover {
+  background: var(--accent-green);
+  color: #ffffff;
+}
+
+.btnReject {
+  background: rgba(239, 83, 80, 0.08);
+  color: #ef5350;
+  transition: all 0.2s ease;
+}
+
+.btnReject:hover {
+  background: #ef5350;
+  color: #ffffff;
+}
